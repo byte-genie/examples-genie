@@ -160,3 +160,13 @@ cython_debug/
 .idea/
 secrets.json
 *.json
+
+# Documentation
+!package.json
+!package-lock.json
+node_modules/
+.npm-cache/
+.docusaurus/
+docs/reference/
+static/openapi.json
+src/generated/
