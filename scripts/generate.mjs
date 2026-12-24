@@ -2,6 +2,13 @@ import fs from 'node:fs';
 import { generateReference } from './reference.mjs';
 fs.mkdirSync('src/generated', { recursive: true });
 const index = generateReference();
+index.push({
+  title: 'API reference',
+  href: '/reference/',
+  group: 'Reference',
+  note: 'All operations and downloadable OpenAPI JSON',
+  keywords: 'OpenAPI specification schema download',
+});
 for (const file of fs
   .readdirSync('docs')
   .filter((name) => name.endsWith('.md'))) {

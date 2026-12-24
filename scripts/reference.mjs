@@ -7,6 +7,7 @@ title: ${JSON.stringify(title)}
 description: ${JSON.stringify(description)}
 slug: /reference/${slug}
 sidebar_position: ${position}
+${position === 0 ? 'sidebar_label: Overview' : ''}
 ---
 
 ${content}
@@ -155,7 +156,7 @@ export function generateReference() {
         ...Object.entries(op.responses)
           .filter(([k, r]) => !r.content && k !== 'default')
           .map(([k, r]) => '- **' + k + '** — ' + r.description),
-        '[Troubleshoot requests](/errors/) · [OpenAPI specification](/openapi.json)',
+        '[Troubleshoot requests](/errors/) · <a href="/openapi.json" download="bytegenie-openapi.json">OpenAPI specification</a>',
       );
       fs.writeFileSync(
         dir + '/' + id + '.mdx',
@@ -197,8 +198,8 @@ export function generateReference() {
   const content = [
     'Use ' +
       quote(api.servers[0].url) +
-      ' as the base URL. Each operation includes editable examples for cURL and Python.',
-    '[Authentication](/authentication/) · [Tasks and polling](/tasks/) · [Download OpenAPI JSON](/openapi.json)',
+      ' as the base URL. Select an operation for cURL and Python examples.',
+    '[Authentication](/authentication/) · [Tasks and polling](/tasks/) · <a href="/openapi.json" download="bytegenie-openapi.json">Download OpenAPI JSON</a>',
   ];
   for (const [group, links] of groups)
     content.push(
