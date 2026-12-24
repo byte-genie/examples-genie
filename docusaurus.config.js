@@ -7,8 +7,9 @@ module.exports = {
   trailingSlash: true,
   favicon: 'brand/genie.png',
   onBrokenLinks: 'throw',
+  onBrokenAnchors: 'throw',
   markdown: {
-    hooks: { onBrokenAnchors: 'throw', onBrokenMarkdownLinks: 'throw' },
+    hooks: { onBrokenMarkdownLinks: 'throw' },
   },
   presets: [
     [
