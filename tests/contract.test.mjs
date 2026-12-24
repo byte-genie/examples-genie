@@ -44,3 +44,18 @@ for (const { method, path, op } of operations) {
     }
   });
 }
+
+test('a pending policy task can have no result yet', () => {
+  const schema =
+    api.paths['/principio/monitoring/logs/task/{task_id}'].get.responses[200]
+      .content['application/json'].schema;
+  assert.ok(
+    validate.validate(schema, {
+      task_id: 'example',
+      status: 'running',
+      result: null,
+      error: null,
+    }),
+    validate.errorsText(),
+  );
+});

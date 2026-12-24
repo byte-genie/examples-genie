@@ -246,6 +246,7 @@ const task = (policy) =>
           'On completion, read the result for the operation that created this task.',
         anyOf: policy
           ? [
+              { type: 'object', nullable: true, enum: [null] },
               obj(
                 {
                   policy_id: policyId,

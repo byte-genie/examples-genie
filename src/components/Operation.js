@@ -26,6 +26,8 @@ export default function Operation({ spec }) {
       throw new Error('Enter a single resource ID.');
     if (spec.body) {
       const data = JSON.parse(value);
+      if (value.length > 250000)
+        throw new Error('Use a shorter sample for the preview.');
       if (!data || typeof data !== 'object' || Array.isArray(data))
         throw new Error('Enter a JSON object.');
       const missing = spec.body.schema.required?.filter(
