@@ -34,4 +34,3 @@ curl -sS --fail-with-body https://api.byte-genie.com/v1/bi/datasets \
 ```
 
 Use the same account when retrieving results. If a request returns 401, confirm that the credential is present and current. [Troubleshoot a request](/errors/).
-

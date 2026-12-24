@@ -76,4 +76,3 @@ Use `policy_task TASK_ID` again with the latest ID. Read `result.answer.status`,
 **Expected result** for this sample is **600 points**. The purchase earns 150 × 2 = 300 base points, then Gold doubles that to 600. Ask again for a standard member to check that the result drops to 300.
 
 [Explore policy reasoning](/policies/) or [build a business ontology from data](/ontology/).
-

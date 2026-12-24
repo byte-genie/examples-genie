@@ -5,11 +5,11 @@ description: Choose the right status endpoint for each operation and handle asyn
 
 When a request returns HTTP 202, store its `task_id`. Poll with the same account. Each new request creates a separate task, so keep the operation and ID together.
 
-| Request | How to retrieve the result |
-| --- | --- |
-| Formalize, confirm or reason over a policy | Always asynchronous. [Read a policy task](/reference/policy-task/). |
+| Request                                                 | How to retrieve the result                                                                                               |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+| Formalize, confirm or reason over a policy              | Always asynchronous. [Read a policy task](/reference/policy-task/).                                                      |
 | Build or verify a model, ask a question or generate SQL | Synchronous by default. Append `?async=true` to receive a task ID. [Read an analytics task](/reference/analytics-task/). |
-| List datasets or models, inspect a model | Read the HTTP 200 response directly. |
+| List datasets or models, inspect a model                | Read the HTTP 200 response directly.                                                                                     |
 
 ## Analytics example
 
@@ -30,4 +30,3 @@ curl -sS --fail-with-body "https://api.byte-genie.com/v1/tasks/$TASK_ID" \
 A local timeout does not cancel a task. Keep the ID so you can resume polling. Avoid repeating a creation or confirmation request if the first result is unknown.
 
 See [the Python polling helper](/examples/) for timeouts and retry intervals.
-
