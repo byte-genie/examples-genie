@@ -170,3 +170,4 @@ node_modules/
 docs/reference/
 static/openapi.json
 src/generated/
+static/downloads/

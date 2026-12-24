@@ -1,5 +1,7 @@
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import { generateReference } from './reference.mjs';
+execFileSync('python3', ['scripts/examples.py']);
 fs.mkdirSync('src/generated', { recursive: true });
 const index = generateReference();
 index.push({

@@ -5,14 +5,17 @@ description: Run a loyalty policy or ask a question about sales using only the P
 
 Use Python 3.10 or later and [set your API key](/authentication/). The scripts use the REST API directly. Requests may count toward account usage. No SDK installation is required.
 
+<a href="/downloads/bytegenie-examples.zip" download>Download all Python examples (.zip)</a> or run these commands in a new directory.
+
 ```bash
-git clone https://github.com/byte-genie/examples-genie.git
-cd examples-genie
+curl -fSLO https://docs.byte-genie.com/downloads/bytegenie-examples.zip
+python3 -m zipfile -e bytegenie-examples.zip bytegenie-examples
+cd bytegenie-examples
 ```
 
 ## Loyalty points
 
-[Read the script](https://github.com/byte-genie/examples-genie/blob/main/examples/loyalty.py) before running it. It submits a short sample policy, prints the extracted definition and waits for your approval before saving the rules and asking a question.
+<a href="/downloads/loyalty.py.txt">Read the script</a> before running it. It submits a short sample policy, prints the extracted definition and waits for your approval before saving the rules and asking a question.
 
 ```bash
 python3 examples/loyalty.py
@@ -22,7 +25,7 @@ A $150 purchase earns 300 base points. With the Gold multiplier applied, expect 
 
 ## Business ontology
 
-[List your datasets](https://github.com/byte-genie/examples-genie/blob/main/examples/ontology.py) first. Replace the sample dataset, version and business rule with values appropriate to your data. The second command prompts before creating a saved model and verifying it.
+<a href="/downloads/ontology.py.txt">List your datasets</a> first. Replace the sample dataset, version and business rule with values appropriate to your data. The second command prompts before creating a saved model and verifying it.
 
 ```bash
 python3 examples/ontology.py
@@ -33,7 +36,7 @@ Check the model ID, relationships and verification outcome. Use the resulting ID
 
 ## Sales analysis
 
-[Read the script](https://github.com/byte-genie/examples-genie/blob/main/examples/sales.py). With no arguments, it lists your semantic models. Choose one that includes sales and refunds, or [build a model](/ontology/).
+<a href="/downloads/sales.py.txt">Read the script</a>. With no arguments, it lists your semantic models. Choose one that includes sales and refunds, or [build a model](/ontology/).
 
 ```bash
 python3 examples/sales.py
@@ -50,4 +53,4 @@ Review the outcome and assumptions. The script never executes the generated SQL 
 
 ## Handling long requests
 
-The [shared Python helper](https://github.com/byte-genie/examples-genie/blob/main/examples/client.py) polls the appropriate status endpoint, stops on failure and prints the task ID so you can resume a timed-out request. See [Tasks and polling](/tasks/) for details.
+The <a href="/downloads/client.py.txt">shared Python helper</a> polls the appropriate status endpoint, stops on failure and prints the task ID so you can resume a timed-out request. See [Tasks and polling](/tasks/) for details.

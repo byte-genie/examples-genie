@@ -7,7 +7,7 @@ The documentation build runs locally and in CI. Neither publishes a site.
 1. Review the operation allowlist in `tests/contract.test.mjs` against the target deployment. Compare methods, payloads, credentials, error handling and task responses. The policy and analytics APIs have different status endpoints.
 2. Run the offline tests and production build described in [README](README.md). Review the downloadable `openapi.json`, including its examples. Inspect the generated files for secrets and customer data.
 3. Use an authorized test account for any live smoke test. Policy processing can incur usage. Confirming a policy and building a semantic model persist data. Record task IDs and check the actual results before release.
-4. Check that the Python scripts are accessible on the public main branch before publishing links to them. Test search, keyboard navigation, both themes and copy buttons on desktop and mobile.
+4. Verify the Python files in the download archive against the tested examples. Test search, keyboard navigation, both themes and copy buttons on desktop and mobile.
 
 ## Static hosting
 

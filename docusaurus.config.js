@@ -43,7 +43,7 @@ module.exports = {
         { to: '/examples/', label: 'Examples', position: 'left' },
         { type: 'search', position: 'right' },
         {
-          href: 'https://github.com/byte-genie/examples-genie',
+          href: 'https://github.com/byte-genie',
           label: 'GitHub',
           position: 'right',
         },
@@ -65,7 +65,7 @@ module.exports = {
         { label: 'ByteGenie', href: 'https://www.byte-genie.com/' },
         {
           label: 'GitHub',
-          href: 'https://github.com/byte-genie/examples-genie',
+          href: 'https://github.com/byte-genie',
         },
         {
           label: 'Privacy',

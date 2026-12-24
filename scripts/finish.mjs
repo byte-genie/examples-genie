@@ -63,6 +63,9 @@ writeFileSync(
 // Sphinx pages linked from the previous site. Serve static fallbacks on object storage.
 const redirects = {
   'README.html': '/',
+  'intro.html': '/',
+  'main.html': '/',
+  'api_endpoint_examples.html': '/examples/',
   'api_documentation.html': '/reference/',
   'authentication/signup.html': '/authentication/',
   'genindex.html': '/reference/',
