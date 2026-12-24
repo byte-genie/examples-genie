@@ -1,52 +1,35 @@
-# ByteGenie Examples
-Usage examples for byte-genie API.
+# ByteGenie developer documentation
 
-Examples are categorised by use-cases, including company research, question-answering on data, model training/fine-tuning, etc.
+[Quickstart](docs/quickstart.md) · [API reference](https://docs.byte-genie.com/reference/) · [Authentication](docs/authentication.md) · [Troubleshooting](docs/errors.md)
 
-## Generate API Key
-To run these examples, you will need a ByteGenie API key. To generate an API key, sign up on [ESGnie](https://app.esgnie.com/home), and verify your account, by clicking on the activation URL sent via email. The activation email will contain an API key, which can be used once the account is verified.
+Explore the ByteGenie REST API with Python 3.10+ and the standard library. Set `BYTEGENIE_API_KEY` in your environment. Running examples sends data to ByteGenie and may count toward usage.
 
-In case of any issues with generating an API key, contact us at info@esgnie.org 
+| Example | Start here | Behaviour |
+| --- | --- | --- |
+| [Loyalty policy](examples/loyalty.py) | `python3 examples/loyalty.py` | Extracts rules, asks for review, then confirms and applies the policy. |
+| [Business ontology](examples/ontology.py) | `python3 examples/ontology.py` | Lists datasets. Use `--help` for model creation and verification. |
+| [Sales analysis](examples/sales.py) | `python3 examples/sales.py` | Lists models. Supply a model ID and question to calculate an answer or plan SQL. |
 
-## Set up credentials
-Once you have an API key, save it in a secrets.json file inside the code repo, along with your username. Some examples may require an OpenAI API key as well, which can also be set in secrets.json. Here is an example of secrets.json 
+See the [example walkthroughs](docs/examples.md). Every ID and value in the reference is illustrative. Never commit secrets or customer data.
 
-{
-    "username": "...",
-    "BYTE_GENIE_KEY": "...",
-    "OPENAI_KEY": "..."
-}
+## Develop the site
 
-Once secrets.json is setup, you can run any of the python scripts or jupyter notebooks to get started.
+Use Node.js 22.14+ with npm, Python 3.10+ and Bash.
 
-## Code structure
-The code repo includes examples for different tasks and use-cases.
+```sh
+npm ci
+npm start
+```
 
-### web_search
-This folder contains examples for:
-* Finding an organisation's home page given its name;
-* Searching and downloading documents (pdf files) related to a keyphrase on the organisation's homepage.
-### company_research
-This folder contains examples for
-* Downloading company disclosures from company's homepage;
-* Processing documents to extract and structure all qualitative and quantitative information from documents;
-* Ranking structured data extracted from documents by relevance to input keyphrases;
-* Creating custom datasets out of ranked data;
-* Standardising data.
-### document_processing
-This folder contains examples related to PDF document processing, including:
-* short-form document, such as invoices, utility bills, processing;
-* Long-form document, such as company annual and sustainability reports, processing.
-### data_management
-This folder contains examples related to data management, including:
-* Uploading local files;
-* Accessing data extracted from processed documents.
-### data_qa
-This folder contains examples for
-* Generating meta-data for a given data set;
-* Filtering out relevant data based on an input natural laguage query;
-* Answering questions based on the extracted tabular data with or without LangChain. 
+Edit guides in `docs/`. Edit the curated operations and examples in `api/public.mjs`. Restart the dev server to regenerate search and reference files after editing content. Generated files in `docs/reference/`, `src/generated/` and `static/openapi.json` are ignored.
 
-Stay tuned for many more examples to come!
+```sh
+npm test
+python3 -m unittest discover -s tests
+npm run build
+npm run serve
+```
 
-**Last updated: 2023-09-11**
+The tests run offline with simulated responses and need no secrets. The build validates internal links and writes the static site to `build/`. See [release checks](RELEASING.md) before publishing.
+
+The previous example set is preserved in Git history at `b5c4c25`. It describes a different generation of the API.
