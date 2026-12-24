@@ -60,9 +60,17 @@ writeFileSync(
   'User-agent: *\nAllow: /\nSitemap: ' + origin + '/sitemap.xml\n',
 );
 
+// The previous homepage refreshes to README.html and may still be cached.
+// Serve a complete page here. Canonicalize before Docusaurus starts, without
+// requesting / again, even when the visitor enters through the old homepage.
+const home = readFileSync('build/index.html', 'utf8');
+const canonicalize = `<script>history.replaceState(history.state, "", "/" + location.search + location.hash);</script>`;
+assert(home.includes('<head>'));
+const legacyHome = home.replace('<head>', '<head>' + canonicalize);
+writeFileSync('build/README.html', legacyHome);
+
 // Sphinx pages linked from the previous site. Serve static fallbacks on object storage.
 const redirects = {
-  'README.html': '/',
   'intro.html': '/',
   'main.html': '/',
   'api_endpoint_examples.html': '/examples/',
@@ -110,6 +118,12 @@ for (const [page, target] of Object.entries(redirects)) {
     `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>ByteGenie Docs</title><meta name="robots" content="noindex"><link rel="canonical" href="${origin}${target}"><meta http-equiv="refresh" content="0;url=${target}"></head><body><a href="${target}">Continue to ByteGenie Docs</a></body></html>`,
   );
 }
+// Check the final file so a future redirect stub cannot overwrite the homepage.
+const entry = load(readFileSync('build/README.html', 'utf8'));
+assert.equal(entry('meta[http-equiv="refresh" i]').length, 0);
+assert.equal(entry('h1').text(), load(home)('h1').text());
+assert.equal(entry('link[rel="canonical"]').attr('href'), origin + '/');
+
 console.log(
   'Checked ' +
     pages.length +
